@@ -1,4 +1,5 @@
 import Role from "../models/role.js";
+import { Op } from "sequelize";
 
 export const getRole = async (req, res) => {
     try {
@@ -20,6 +21,27 @@ export const getRole = async (req, res) => {
         return res.status(500).json({
             success: false,
             error: error.message,
+        });
+    }
+}
+
+export const RoleCount = async (req, res) => {
+    try{
+        const totalCount = await Role.count({
+            where:{
+                status:{[Op.ne]:0}
+            },
+        });
+
+        return res.status(200).json({
+            success:true,
+            totalCount,
+        });
+    }
+    catch(error){
+        return res.status(500).json({
+            success:false,
+            error:error.message,
         });
     }
 }
