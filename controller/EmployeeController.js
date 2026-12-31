@@ -41,6 +41,27 @@ export const getEmployee = async (req, res) => {
     }
 }
 
+export const EmployeeCount = async (req, res) => {
+    try{
+        const totalCount = await Employee.count({
+            where:{
+              status:{[Op.ne]:0},
+            }
+        });
+
+        return res.status(200).json({
+            success:true,
+            totalCount,
+        });
+    }
+    catch(error){
+        return res.status(500).json({
+            success:false,
+            error:error.message,
+        });
+    }
+}
+
 export const searchEmployee = async (req, res) => {
     try{
         const search = String(req.query.search || "").trim();

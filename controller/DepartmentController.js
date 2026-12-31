@@ -1,4 +1,5 @@
 import Department from "../models/department.js";
+import { Op } from "sequelize";
 
 export const getDepartment = async (req, res) => {
     try{
@@ -14,6 +15,27 @@ export const getDepartment = async (req, res) => {
             success:true,
             message:"Data found successfully",
             data:data,
+        });
+    }
+    catch(error){
+        return res.status(500).json({
+            success:false,
+            error:error.message,
+        });
+    }
+}
+
+export const departmentCount = async (req, res) => {
+    try{
+        const totalCount = await Department.count({
+            where:{
+                status:{[Op.ne]:0},
+            }
+        });
+
+        return res.status(200).json({
+            success:false,
+            totalCount,
         });
     }
     catch(error){
